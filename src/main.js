@@ -28,6 +28,8 @@ const searchInput = document.getElementById("searchInput");
 const searchResults = document.getElementById("searchResults");
 const searchMessage = document.getElementById("searchMessage");
 
+let shelfBooks = [];
+
 async function searchBooks(query) {
     searchMessage.textContent = "Loading...";
     searchResults.innerHTML = "";
@@ -66,6 +68,7 @@ async function searchBooks(query) {
 
             card.append(title, author, year);
 
+            // Display book cover
             if (book.cover_i) {
                 const image = document.createElement("img");
                 image.src = `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
@@ -73,6 +76,15 @@ async function searchBooks(query) {
                 card.prepend(image);
             }
 
+            // Add to Shelf button
+            const addButton = document.createElement("button");
+            addButton.textContent = "Add to Shelf";
+
+            addButton.addEventListener("click", () => {
+                addToShelf(book);
+            });
+
+            card.append(addButton);
             searchResults.appendChild(card);
         });
 
@@ -81,18 +93,83 @@ async function searchBooks(query) {
     }
 }
 
-// Listen for search input
-searchInput.addEventListener("input", () => {
-    const query = searchInput.value.trim();
 
-    if (query.length < 2) {
-        searchResults.innerHTML = "";
-        searchMessage.textContent = "Type at least 2 characters.";
+// Add book to shelf
+function addToShelf(book) {
+    const alreadyExists = shelfBooks.some(item => item.key === book.key);
+
+    if (alreadyExists) {
+        alert("This book is already in your shelf!");
         return;
     }
 
-    searchBooks(query);
-});
+    shelfBooks.push({
+        key: book.key,
+        title: book.title || "Unknown title",
+        author: book.author_name?.[0] || "Unknown",
+        year: book.first_publish_year || "Unknown",
+        cover: book.cover_i,
+        read: false
+    });
+
+    renderShelf();
+}
+
+
+// Display books in My Shelf
+
+function renderShelf() {
+    const myShelf = document.getElementById("myShelf");
+
+    myShelf.innerHTML = "";
+
+    if (shelfBooks.length === 0) {
+        myShelf.textContent = "Your shelf is empty. Start adding books!";
+        return;
+    }
+
+    shelfBooks.forEach(book => {
+        const card = document.createElement("div");
+        card.className = "book-card";
+
+        const title = document.createElement("h3");
+        title.textContent = book.title;
+
+        const author = document.createElement("p");
+        author.textContent = "Author: " + book.author;
+
+        const year = document.createElement("p");
+        year.textContent = "Year: " + book.year;
+
+        // Read or unread status
+        const status = document.createElement("p");
+        status.textContent = book.read ? "Status: Read" : "Status: Unread";
+
+        // Mark as read/unread button
+        const readButton = document.createElement("button");
+        readButton.textContent = book.read ? "Mark as Unread" : "Mark as Read";
+
+        readButton.addEventListener("click", () => {
+            book.read = !book.read;
+            renderShelf();
+        });
+
+        // Remove button
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", () => {
+            shelfBooks = shelfBooks.filter(item => item.key !== book.key);
+            renderShelf();
+        });
+
+        card.append(title, author, year, status, readButton, removeButton);
+
+        myShelf.appendChild(card);
+    });
+}
+
+// Debounced search
 let timer;
 
 searchInput.addEventListener("input", () => {
