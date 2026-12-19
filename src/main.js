@@ -118,17 +118,54 @@ function addToShelf(book) {
 
 // Display books in My Shelf
 
+
 function renderShelf() {
     const myShelf = document.getElementById("myShelf");
 
+    const filterValue = document.getElementById("filterBooks").value;
+    const sortValue = document.getElementById("sortBooks").value;
+
+    // Filter books
+    let filteredBooks = shelfBooks.filter(book => {
+        if (filterValue === "read") {
+            return book.read === true;
+        }
+
+        if (filterValue === "unread") {
+            return book.read === false;
+        }
+
+        return true;
+    });
+
+    // Sort books
+    if (sortValue === "title") {
+        filteredBooks.sort((a, b) => a.title.localeCompare(b.title));
+    } 
+    else if (sortValue === "year") {
+        filteredBooks.sort((a, b) => {
+            return Number(a.year) - Number(b.year);
+        });
+    }
+
+    // Display statistics
+    document.getElementById("totalBooks").textContent = shelfBooks.length;
+
+    document.getElementById("readBooks").textContent =
+        shelfBooks.filter(book => book.read).length;
+
+    document.getElementById("unreadBooks").textContent =
+        shelfBooks.filter(book => !book.read).length;
+
+    // Display books
     myShelf.innerHTML = "";
 
-    if (shelfBooks.length === 0) {
-        myShelf.textContent = "Your shelf is empty. Start adding books!";
+    if (filteredBooks.length === 0) {
+        myShelf.textContent = "No books found.";
         return;
     }
 
-    shelfBooks.forEach(book => {
+    filteredBooks.forEach(book => {
         const card = document.createElement("div");
         card.className = "book-card";
 
@@ -141,11 +178,9 @@ function renderShelf() {
         const year = document.createElement("p");
         year.textContent = "Year: " + book.year;
 
-        // Read or unread status
         const status = document.createElement("p");
         status.textContent = book.read ? "Status: Read" : "Status: Unread";
 
-        // Mark as read/unread button
         const readButton = document.createElement("button");
         readButton.textContent = book.read ? "Mark as Unread" : "Mark as Read";
 
@@ -154,7 +189,6 @@ function renderShelf() {
             renderShelf();
         });
 
-        // Remove button
         const removeButton = document.createElement("button");
         removeButton.textContent = "Remove";
 
@@ -164,7 +198,6 @@ function renderShelf() {
         });
 
         card.append(title, author, year, status, readButton, removeButton);
-
         myShelf.appendChild(card);
     });
 }
@@ -187,3 +220,11 @@ searchInput.addEventListener("input", () => {
         searchBooks(query);
     }, 500);
 });
+
+// Filter and sort books
+document.getElementById("filterBooks").addEventListener("change", renderShelf);
+
+document.getElementById("sortBooks").addEventListener("change", renderShelf);
+
+shelfBooks.filter(book => book.read === true);
+filteredBooks.sort((a, b) => a.title.localeCompare(b.title));
