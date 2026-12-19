@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Shelf</title>
+</head>
+<body>
+
+    <header>
+        <h1>Reading Shelf 📚</h1>
+        <p>Your little corner of books and stories.</p>
+    </header>
+
+    <main>
+
+        <!-- Quote Section -->
+        <section class="quote-section">
+            <h2>Quote of the Day</h2>
+            <p id="quote">A room without books is like a body without a soul.</p>
+            <p id="author">- Marcus Tullius Cicero</p>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <h2>Find Your Next Read</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search books by title or author..."
+            >
+
+            <div id="searchMessage"></div>
+            <div id="searchResults" class="book-container"></div>
+        </section>
+
+        <!-- My Shelf -->
+        <section class="shelf-section">
+            <h2>My Reading Shelf</h2>
+
+            <div id="stats">
+                <p>Total Books: <span id="totalBooks">0</span></p>
+                <p>Read: <span id="readBooks">0</span></p>
+                <p>Unread: <span id="unreadBooks">0</span></p>
+            </div>
+
+            <div class="shelf-controls">
+                <select id="filterBooks">
+                    <option value="all">All Books</option>
+                    <option value="read">Read</option>
+                    <option value="unread">Unread</option>
+                </select>
+
+                <select id="sortBooks">
+                    <option value="title">Sort by Title</option>
+                    <option value="year">Sort by Year</option>
+                </select>
+            </div>
+
+            <div id="myShelf" class="book-container">
+                <p>Your shelf is empty. Start adding books!</p>
+            </div>
+        </section>
+
+        <!-- Starter Shelves -->
+        <section class="starter-section">
+            <h2>Explore Collections</h2>
+
+            <div id="javascriptBooks">
+                <h3>JavaScript Books</h3>
+            </div>
+
+            <div id="historyBooks">
+                <h3>History Books</h3>
+            </div>
+
+            <div id="cookingBooks">
+                <h3>Cooking Books</h3>
+            </div>
+        </section>
+
+        <!-- Reading Timer -->
+        <section class="timer-section">
+            <h2>Reading Timer</h2>
+            <h3 id="timer">00:00</h3>
+
+            <button id="startTimer">Start</button>
+            <button id="pauseTimer">Pause</button>
+            <button id="resetTimer">Reset</button>
+        </section>
+
+    </main>
+
+    <button id="backToTop">↑</button>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>

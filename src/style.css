@@ -1,0 +1,127 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f5f0;
+    color: #333;
+}
+
+header {
+    background-color: #344e41;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #344e41;
+}
+
+.quote-section {
+    background-color: #e8eddf;
+    text-align: center;
+}
+
+#quote {
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#searchInput {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #344e41;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #588157;
+}
+
+.shelf-controls {
+    margin: 20px 0;
+}
+
+#stats {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.book-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.timer-section {
+    text-align: center;
+}
+
+#timer {
+    font-size: 35px;
+    margin: 20px;
+}
+
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    font-size: 22px;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 95%;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    #stats {
+        gap: 12px;
+    }
+}
