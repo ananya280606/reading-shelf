@@ -117,8 +117,6 @@ function addToShelf(book) {
 
 
 // Display books in My Shelf
-
-
 function renderShelf() {
     const myShelf = document.getElementById("myShelf");
 
@@ -141,7 +139,7 @@ function renderShelf() {
     // Sort books
     if (sortValue === "title") {
         filteredBooks.sort((a, b) => a.title.localeCompare(b.title));
-    } 
+    }
     else if (sortValue === "year") {
         filteredBooks.sort((a, b) => {
             return Number(a.year) - Number(b.year);
@@ -202,6 +200,84 @@ function renderShelf() {
     });
 }
 
+
+// Starter shelf function
+async function loadStarterShelf(subject, containerId) {
+    const container = document.getElementById(containerId);
+
+    container.innerHTML = "<p>Loading books...</p>";
+
+    try {
+        const response = await fetch(
+            `https://openlibrary.org/subjects/${subject}.json?limit=3`
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load books");
+        }
+
+        const data = await response.json();
+
+        container.innerHTML = "";
+
+        // Display heading
+        const heading = document.createElement("h3");
+        heading.textContent = subject.charAt(0).toUpperCase() + subject.slice(1) + " Books";
+        container.appendChild(heading);
+
+        // Check if books are available
+        if (data.works.length === 0) {
+            const message = document.createElement("p");
+            message.textContent = "No books found.";
+            container.appendChild(message);
+            return;
+        }
+
+        data.works.forEach(book => {
+            const card = document.createElement("div");
+            card.className = "book-card";
+
+            const title = document.createElement("h3");
+            title.textContent = book.title;
+
+            const author = document.createElement("p");
+            author.textContent = "Author: " + (book.authors?.[0]?.name || "Unknown");
+
+            card.append(title, author);
+
+            if (book.cover_id) {
+                const image = document.createElement("img");
+                image.src = `https://covers.openlibrary.org/b/id/${book.cover_id}-M.jpg`;
+                image.alt = book.title;
+                card.prepend(image);
+            }
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.innerHTML = "";
+
+        const heading = document.createElement("h3");
+        heading.textContent = subject.charAt(0).toUpperCase() + subject.slice(1) + " Books";
+        container.appendChild(heading);
+
+        const message = document.createElement("p");
+        message.textContent = "Unable to load this collection.";
+        container.appendChild(message);
+
+        const retryButton = document.createElement("button");
+        retryButton.textContent = "Retry";
+
+        retryButton.addEventListener("click", () => {
+            loadStarterShelf(subject, containerId);
+        });
+
+        container.appendChild(retryButton);
+    }
+}
+
+
 // Debounced search
 let timer;
 
@@ -221,10 +297,14 @@ searchInput.addEventListener("input", () => {
     }, 500);
 });
 
+
 // Filter and sort books
 document.getElementById("filterBooks").addEventListener("change", renderShelf);
 
 document.getElementById("sortBooks").addEventListener("change", renderShelf);
 
-shelfBooks.filter(book => book.read === true);
-filteredBooks.sort((a, b) => a.title.localeCompare(b.title));
+
+// Load starter shelves simultaneously
+loadStarterShelf("javascript", "javascriptBooks");
+loadStarterShelf("history", "historyBooks");
+loadStarterShelf("cooking", "cookingBooks");
