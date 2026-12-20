@@ -155,6 +155,35 @@ function renderShelf() {
     document.getElementById("unreadBooks").textContent =
         shelfBooks.filter(book => !book.read).length;
 
+        // Display books by decade
+    const decadeStats = document.getElementById("decadeStats");
+    const decadeCounts = {};
+
+    shelfBooks.forEach(book => {
+        const year = Number(book.year);
+
+        if (book.year !== "Unknown" && !Number.isNaN(year)) {
+            const decade = Math.floor(year / 10) * 10;
+            const label = decade + "s";
+
+            decadeCounts[label] = (decadeCounts[label] || 0) + 1;
+        }
+    });
+
+    decadeStats.innerHTML = "<h3>Books by Decade</h3>";
+
+    const decades = Object.keys(decadeCounts).sort();
+
+    if (decades.length === 0) {
+        decadeStats.innerHTML += "<p>No publication year data yet.</p>";
+    } else {
+        decades.forEach(decade => {
+            const p = document.createElement("p");
+            p.textContent = `${decade}: ${decadeCounts[decade]}`;
+            decadeStats.appendChild(p);
+        });
+    }
+
     // Display books
     myShelf.innerHTML = "";
 
@@ -286,9 +315,9 @@ searchInput.addEventListener("input", () => {
 
     const query = searchInput.value.trim();
 
-    if (query.length < 2) {
+    if (query.length < 3) {
         searchResults.innerHTML = "";
-        searchMessage.textContent = "Type at least 2 characters.";
+        searchMessage.textContent = "Type at least 3 characters.";
         return;
     }
 
@@ -308,3 +337,71 @@ document.getElementById("sortBooks").addEventListener("change", renderShelf);
 loadStarterShelf("javascript", "javascriptBooks");
 loadStarterShelf("history", "historyBooks");
 loadStarterShelf("cooking", "cookingBooks");
+
+
+// Reading Timer
+let seconds = 0;
+let interval = null;
+
+const timerDisplay = document.getElementById("timer");
+const startButton = document.getElementById("startTimer");
+const pauseButton = document.getElementById("pauseTimer");
+const resetButton = document.getElementById("resetTimer");
+
+// Update timer display
+function updateTimer() {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+
+    timerDisplay.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(remainingSeconds).padStart(2, "0");
+}
+
+// Start timer
+startButton.addEventListener("click", () => {
+    if (interval !== null) {
+        return;
+    }
+
+    interval = setInterval(() => {
+        seconds++;
+        updateTimer();
+    }, 1000);
+});
+
+// Pause timer
+pauseButton.addEventListener("click", () => {
+    clearInterval(interval);
+    interval = null;
+});
+
+// Reset timer
+resetButton.addEventListener("click", () => {
+    clearInterval(interval);
+    interval = null;
+
+    seconds = 0;
+    updateTimer();
+});
+
+
+// Back to Top Button
+const backToTop = document.getElementById("backToTop");
+
+// Show button when user scrolls down
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+    } else {
+        backToTop.style.display = "none";
+    }
+});
+
+// Scroll to top when button is clicked
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
